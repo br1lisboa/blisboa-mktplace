@@ -1,0 +1,9 @@
+{
+  "name": "flow",
+  "description": "Grill a design, record it as a spec, implement it test-first.",
+  "version": "0.1.0",
+  "author": {
+    "name": "blisboa"
+  },
+  "keywords": ["grill", "spec", "adr", "tdd", "workflow"]
+}

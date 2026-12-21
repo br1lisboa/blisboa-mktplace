@@ -1,0 +1,16 @@
+{
+  "name": "blisboa-mktplace",
+  "owner": {
+    "name": "blisboa"
+  },
+  "description": "Personal Claude Code workflow: grill a design, record it as a spec, implement it test-first.",
+  "plugins": [
+    {
+      "name": "flow",
+      "source": "./plugins/flow",
+      "description": "Three manual skills that chain into one workflow: /grill, /to-spec and /implement.",
+      "category": "workflow",
+      "keywords": ["grill", "spec", "adr", "tdd", "workflow"]
+    }
+  ]
+}
