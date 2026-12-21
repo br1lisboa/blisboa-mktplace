@@ -1,11 +1,11 @@
 ---
 name: grill
-description: Relentless interview to stress-test a plan or design until understanding is shared, explained the way a senior software engineer walks a mid-level one through each decision. Invoke with /grill and the plan.
+description: Relentless interview to stress-test a plan or design until understanding is shared, explained the way a senior software engineer walks a mid-level one through each decision. Invoke with /flow:grill and the plan.
 disable-model-invocation: true
 argument-hint: 'plan or design to grill'
 ---
 
-# /grill
+# /flow:grill
 
 Interview the user until you reach a shared understanding. Never write code during the session.
 

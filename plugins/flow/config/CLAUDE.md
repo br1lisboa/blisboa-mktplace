@@ -1,6 +1,6 @@
 # Workflow rules for the flow skills
 
-`/flow:setup` writes this block into your CLAUDE.md between markers. To do it by hand, paste it into `~/.claude/CLAUDE.md`. The `/grill`, `/to-spec` and `/implement` skills assume these rules.
+`/flow:setup` writes this block into your CLAUDE.md between markers. To do it by hand, paste it into `~/.claude/CLAUDE.md`. The flow skills assume these rules.
 
 ## Code style
 
@@ -9,8 +9,8 @@
 ## Flow
 
 - Size work to fit one session and one PR. If it does not fit, split it into slices that can each be merged on their own. Work that still crosses sessions ends with a summary of what is done and what is next.
-- Before a PR: run `/code-review`, fix what it finds, then run `/simplify`. Never run them in parallel; `/simplify` edits the files `/code-review` reads.
-- A `specs/NN-slug.md` without a last line `> Cerrado: YYYY-MM-DD` is open: change it only through an edit the user approves, keeping a replaced decision as a **No** with its reason. A sealed spec, or an older one with a Status field, is never edited; changes go through a new spec via `/to-spec`. Never rely on a spec marked `Changed by` without reading the spec that changes it.
+- Before a PR: run `/code-review`, fix what it finds, then run `/simplify`; if the work came from a spec, seal it with `/flow:close`. Never run them in parallel; `/simplify` edits the files `/code-review` reads.
+- Specs live in `specs/NN-slug.md`. Never edit a sealed one (last line `> Cerrado:`); edit an open one only with the user's approval. Before relying on a spec marked `Changed by`, read the spec that changes it.
 
 ## Repo knowledge layout
 

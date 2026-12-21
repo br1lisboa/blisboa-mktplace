@@ -8,7 +8,7 @@
     {
       "name": "flow",
       "source": "./plugins/flow",
-      "description": "Three manual skills that chain into one workflow: /grill, /to-spec and /implement.",
+      "description": "Manual skills that chain into one workflow: /flow:grill, /flow:to-spec, /flow:implement and /flow:close, plus /flow:setup.",
       "category": "workflow",
       "keywords": ["grill", "spec", "adr", "tdd", "workflow"]
     }

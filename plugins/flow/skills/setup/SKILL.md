@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: 'optional path to a CLAUDE.md'
 ---
 
-# /setup
+# /flow:setup
 
 Put the workflow rules that the other flow skills assume into the user's CLAUDE.md. Touch only the marked block. Never write before the user confirms.
 
@@ -39,7 +39,7 @@ The block is the rules file, wrapped in two marker lines:
 
 Build it from the rules file:
 
-- Drop its first heading and the sentence under it, which are instructions for a person pasting by hand.
+- Drop its first heading and the paragraph under it, which are instructions for a person pasting by hand.
 - Replace `~/.claude/templates/adr.md` with the real path of the template, as it will be written next to the target.
 - The last section, "Optional preference", is the author's personal taste. Ask the user once whether to include it, and drop it if they say no.
 

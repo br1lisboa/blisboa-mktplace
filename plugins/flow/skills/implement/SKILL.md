@@ -1,11 +1,11 @@
 ---
 name: implement
-description: Build a spec from specs/ (or the plan agreed in this conversation) test-first at its seams, without reopening any decision. Invoke with /implement and the spec number or path.
+description: Build a spec from specs/ (or the plan agreed in this conversation) test-first at its seams, without reopening any decision. Invoke with /flow:implement and the spec number or path.
 disable-model-invocation: true
 argument-hint: 'spec number or path, or "conversation"'
 ---
 
-# /implement
+# /flow:implement
 
 Build work that is already decided. Never reopen the plan: no interview, no alternative approach, no redesign while building.
 
@@ -24,9 +24,9 @@ Build work that is already decided. Never reopen the plan: no interview, no alte
 
 ## Departures
 
-When the work needs to depart from the spec's decisions, scope, seams, plan or acceptance criteria, stop. Explain what does not hold and why, and propose the exact edit to the spec. Edit it only after the user approves, keeping a replaced decision as a **No** with its reason. If the spec is sealed (`> Cerrado:` line, or an older spec with a Status field), propose a new spec through `/to-spec` instead. Never keep building on top of an unapproved departure.
+When the work needs to depart from the spec's decisions, scope, seams, plan or acceptance criteria, stop. Explain what does not hold and why, and propose the exact edit to the spec. Edit it only after the user approves, keeping a replaced decision as a **No** with its reason. If the spec is sealed (`> Cerrado:` line, or an older spec with a Status field), propose a new spec through `/flow:to-spec` instead. Never keep building on top of an unapproved departure.
 
 ## Close
 
 - Walk the acceptance criteria one by one: met or not met, with the evidence (test name, command and its result). Report this in chat; do not tick the boxes in the spec file.
-- Do not commit and do not run a review. Stop and leave the diff for the user, whose next steps are `/code-review` and then `/simplify`.
+- Do not commit and do not run a review. Stop and leave the diff for the user, whose next steps are `/code-review`, then `/simplify`, then `/flow:close` to seal the spec.
