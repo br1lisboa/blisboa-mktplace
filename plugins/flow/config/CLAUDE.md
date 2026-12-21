@@ -1,6 +1,6 @@
 # Workflow rules for the flow skills
 
-Paste this block into `~/.claude/CLAUDE.md`. The `/grill`, `/to-spec` and `/implement` skills assume these rules.
+`/flow:setup` writes this block into your CLAUDE.md between markers. To do it by hand, paste it into `~/.claude/CLAUDE.md`. The `/grill`, `/to-spec` and `/implement` skills assume these rules.
 
 ## Code style
 
