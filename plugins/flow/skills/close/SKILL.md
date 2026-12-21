@@ -7,7 +7,7 @@ argument-hint: 'spec number or path'
 
 # /flow:close
 
-Seal a spec so it is never edited again. This is the last step of the flow: `/flow:grill`, `/flow:to-spec`, `/flow:implement`, `/code-review`, `/simplify`, then `/flow:close`.
+Seal a spec so it is never edited again. This is the last step of the flow: `/flow:grill`, `/flow:to-spec`, `/flow:implement` (which ends with `/code-review` and `/simplify`), then `/flow:close`.
 
 ## Steps
 

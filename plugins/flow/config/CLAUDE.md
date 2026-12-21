@@ -9,7 +9,7 @@
 ## Flow
 
 - Size work to fit one session and one PR. If it does not fit, split it into slices that can each be merged on their own. Work that still crosses sessions ends with a summary of what is done and what is next.
-- Before a PR: run `/code-review`, fix what it finds, then run `/simplify`; if the work came from a spec, seal it with `/flow:close`. Never run them in parallel; `/simplify` edits the files `/code-review` reads.
+- Before a PR: run `/code-review`, fix what it finds, then run `/simplify` (`/flow:implement` already does both); if the work came from a spec, seal it with `/flow:close`. Never run them in parallel; `/simplify` edits the files `/code-review` reads.
 - Specs live in `specs/NN-slug.md`. Never edit a sealed one (last line `> Cerrado:`); edit an open one only with the user's approval. Before relying on a spec marked `Changed by`, read the spec that changes it.
 
 ## Repo knowledge layout

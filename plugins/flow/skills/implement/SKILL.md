@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Build a spec from specs/ (or the plan agreed in this conversation) test-first at its seams, without reopening any decision. Invoke with /flow:implement and the spec number or path.
+description: Build a spec from specs/ (or the plan agreed in this conversation) test-first at its seams, without reopening any decision, then review it and simplify it. Invoke with /flow:implement and the spec number or path.
 disable-model-invocation: true
 argument-hint: 'spec number or path, or "conversation"'
 ---
@@ -26,7 +26,20 @@ Build work that is already decided. Never reopen the plan: no interview, no alte
 
 When the work needs to depart from the spec's decisions, scope, seams, plan or acceptance criteria, stop. Explain what does not hold and why, and propose the exact edit to the spec. Edit it only after the user approves, keeping a replaced decision as a **No** with its reason. If the spec is sealed (`> Cerrado:` line, or an older spec with a Status field), propose a new spec through `/flow:to-spec` instead. Never keep building on top of an unapproved departure.
 
+## Review and simplify
+
+Once the full suite is green:
+
+1. Invoke the `code-review` skill through the Skill tool with args `medium`, on the current diff.
+2. Fix every finding you confirm, test-first when it changes behavior. A finding that would depart from the spec follows the Departures rule. A finding you reject gets one line on why.
+3. If the first round led to fixes, run `code-review` once more the same way. Never more than two rounds; what is left after the second goes in the report.
+4. Always invoke the `simplify` skill through the Skill tool after the last review round.
+5. Run the full suite again. If simplify broke something, fix it. Never finish with a red suite.
+
+If `code-review` or `simplify` is not available, skip it and say so in the report.
+
 ## Close
 
 - Walk the acceptance criteria one by one: met or not met, with the evidence (test name, command and its result). Report this in chat; do not tick the boxes in the spec file.
-- Do not commit and do not run a review. Stop and leave the diff for the user, whose next steps are `/code-review`, then `/simplify`, then `/flow:close` to seal the spec.
+- Report the review: findings fixed, findings rejected with the reason, findings left after the second round. Then what simplify changed.
+- Do not commit and do not seal the spec. Stop and leave the diff for the user, who seals it with `/flow:close` once they accept it.

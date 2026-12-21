@@ -6,11 +6,11 @@ A Claude Code plugin marketplace with one plugin, `flow`: manual skills that cha
 |---|---|---|
 | `/grill <plan>` | Interviews you about a plan, three questions per round, each with options and a recommendation, until the decisions are shared. Proposes an ADR at the end when a decision discarded alternatives. | Never |
 | `/to-spec` | Records what `/grill` decided as `specs/NN-slug.md`: objective, scope, decisions, test seams, plan, acceptance criteria. | Never |
-| `/implement <spec>` | Builds the spec test-first at its seams, without reopening any decision. Stops and proposes a spec edit if the work must depart from it. | Yes, TDD |
+| `/implement <spec>` | Builds the spec test-first at its seams, without reopening any decision. Then runs `/code-review` at medium (two rounds at most), always runs `/simplify`, and reruns the suite. Stops and proposes a spec edit if the work must depart from it. | Yes, TDD |
 | `/close <spec>` | Seals the spec once its work is reviewed and simplified, so later changes go through a new spec. | No |
 | `/setup` | Writes the workflow rules these skills assume into your global `CLAUDE.md`, between markers, after you confirm. Run it again after an update to refresh the block. | No |
 
-The full flow: `/grill` → `/to-spec` → `/implement` → `/code-review` → `/simplify` → `/close`. `/implement` does not commit and does not review.
+The full flow: `/grill` → `/to-spec` → `/implement` (build, review, simplify) → `/close`. `/implement` does not commit and does not seal the spec. `/simplify` launches four agents in parallel, so `/implement` costs noticeably more than the build alone.
 
 All five skills are manual: Claude never runs them on its own, only when you type them.
 
@@ -41,7 +41,7 @@ A plugin has no post-install hook, so nothing is written until you run it.
 
 ## Requirements
 
-- `/code-review` and `/simplify` must exist in your Claude Code. They are the steps between `/implement` and `/close`.
+- `/code-review` and `/simplify` must exist in your Claude Code. `/implement` invokes them itself; if one is missing it skips it and says so.
 - Work inside a git repo with a feature branch: `/implement` refuses to start on the default branch.
 
 ## What changes in your Claude

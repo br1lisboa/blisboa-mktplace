@@ -31,7 +31,7 @@ The shape lives in `template.md`, next to this file. Read it before writing.
 
 ## Open, then sealed
 
-- A spec is open while its work runs through `/flow:implement`, `/code-review` and `/simplify`. After `/simplify`, `/flow:close` seals it with a last line `> Cerrado: YYYY-MM-DD`. An older spec with a Status field counts as sealed.
+- A spec is open while its work runs through `/flow:implement`, which ends with `/code-review` and `/simplify`. Once the user accepts the diff, `/flow:close` seals it with a last line `> Cerrado: YYYY-MM-DD`. An older spec with a Status field counts as sealed.
 - An open spec may change, but only through an edit the user approves. A replaced decision stays as a **No** with its reason (`changed during implementation because ...`), so the history is not lost.
 - A sealed spec is never edited, except for the `> Changed by SPEC NN` line. A change to its decisions, scope, seams, plan or acceptance criteria needs a new spec carrying `Changes: SPEC XX (...)`, naming exactly what it overrides and containing only that change.
 - A detail that touches none of those (an internal name, an order of steps inside one commit) needs no spec change.

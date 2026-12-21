@@ -1,7 +1,7 @@
 {
   "name": "flow",
   "description": "Grill a design, record it as a spec, implement it test-first.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "blisboa"
   },
