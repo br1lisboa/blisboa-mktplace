@@ -16,7 +16,7 @@ All four skills are manual: Claude never runs them on its own, only when you typ
 ## Install
 
 ```
-/plugin marketplace add <your-github-user>/blisboa-mktplace
+/plugin marketplace add br1lisboa/blisboa-mktplace
 /plugin install flow@blisboa-mktplace
 ```
 
